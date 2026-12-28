@@ -6,9 +6,13 @@ import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.text.format.Formatter
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -17,16 +21,19 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
-import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import org.json.JSONObject
+import java.net.URL
 import kotlin.concurrent.thread
 
-data class Game(val id: Long, val title: String, val url: String) {
+data class Game(
+    val id: Long, val title: String, val url: String, val cover: String, val published: Boolean,
+) {
     override fun toString() = title
 
     /** https://usuario.itch.io/juego -> usuario/juego. Sirve también para juegos de otros en los que colaboras. */
@@ -47,7 +54,12 @@ class MainActivity : Activity() {
     private var games = listOf<Game>()
     private var channelsRequest = 0
 
-    private val scroll by lazy { findViewById<ScrollView>(R.id.scroll) }
+    private val refresh by lazy { findViewById<View>(R.id.refresh) }
+    private val logout by lazy { findViewById<View>(R.id.logout) }
+    private val coverFrame by lazy { findViewById<View>(R.id.cover_frame) }
+    private val cover by lazy { findViewById<ImageView>(R.id.cover) }
+    private val gameState by lazy { findViewById<TextView>(R.id.game_state) }
+    private val footer by lazy { findViewById<View>(R.id.footer) }
     private val login by lazy { findViewById<View>(R.id.login) }
     private val form by lazy { findViewById<View>(R.id.form) }
     private val keyField by lazy { findViewById<EditText>(R.id.key) }
@@ -72,8 +84,8 @@ class MainActivity : Activity() {
 
         findViewById<View>(R.id.get_key).setOnClickListener { open("https://itch.io/user/settings/api-keys") }
         connect.setOnClickListener { connect() }
-        findViewById<View>(R.id.refresh).setOnClickListener { keys.load()?.let { loadGames(it, false) } }
-        findViewById<View>(R.id.logout).setOnClickListener { confirmLogout() }
+        refresh.setOnClickListener { keys.load()?.let { loadGames(it, false) } }
+        logout.setOnClickListener { confirmLogout() }
         findViewById<View>(R.id.new_game).setOnClickListener { open("https://itch.io/game/new") }
         findViewById<View>(R.id.edit_game).setOnClickListener {
             selectedGame()?.let { open("https://itch.io/game/edit/${it.id}") }
@@ -82,17 +94,33 @@ class MainActivity : Activity() {
         upload.setOnClickListener { upload() }
         cancel.setOnClickListener { startService(UploadService.cancelIntent(this)) }
         gameList.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) = loadChannels()
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                showGame()
+                loadChannels()
+            }
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit
         }
         for ((label, channel) in listOf(
             "Web" to "html5", "Android" to "android", "Windows" to "windows", "Linux" to "linux", "Mac" to "mac",
         )) {
-            val chip = Button(this, null, android.R.attr.buttonStyleSmall)
+            val chip = Button(this, null, 0, R.style.Chip)
             chip.text = label
+            chip.tag = channel
             chip.setOnClickListener { channelField.setText(channel) }
-            presets.addView(chip)
+            val size = LinearLayout.LayoutParams.WRAP_CONTENT
+            presets.addView(chip, LinearLayout.LayoutParams(size, size).apply {
+                marginEnd = (8 * resources.displayMetrics.density).toInt()
+            })
         }
+        channelField.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable) {
+                for (i in 0 until presets.childCount) {
+                    presets.getChildAt(i).run { isSelected = tag == s.toString().trim().lowercase() }
+                }
+            }
+        })
 
         if (savedInstanceState != null) {
             @Suppress("DEPRECATION")
@@ -137,7 +165,7 @@ class MainActivity : Activity() {
 
     private fun loadGames(key: String, save: Boolean) {
         connect.isEnabled = false
-        status.text = getString(R.string.connecting)
+        showStatus(getString(R.string.connecting))
         background({
             Engine.run(this, JSONObject().put("cmd", "games").put("key", key))
         }, { result ->
@@ -149,20 +177,47 @@ class MainActivity : Activity() {
             val list = result.getJSONArray("games")
             val previous = selectedGame()?.id
             games = (0 until list.length()).map { list.getJSONObject(it) }
-                .map { Game(it.getLong("id"), it.optString("title"), it.optString("url")) }
-            gameList.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, games).apply {
-                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            }
+                .map { Game(
+                    it.getLong("id"), it.optString("title"), it.optString("url"),
+                    it.optString("cover"), it.optBoolean("published"),
+                ) }
+            gameList.adapter = ArrayAdapter(this, R.layout.game_item, games)
             games.indexOfFirst { it.id == previous }.takeIf { it >= 0 }?.let(gameList::setSelection)
             account.text = getString(R.string.connected_as, result.optString("username"))
             showAccount(true)
             showState(UploadService.state)
-            if (games.isEmpty()) status.text = getString(R.string.no_games)
+            if (games.isEmpty()) showStatus(getString(R.string.no_games))
+            showGame()
         }, { error ->
             connect.isEnabled = true
             showState(UploadService.state)
-            status.text = describe(error)
+            showStatus(describe(error))
         })
+    }
+
+    private fun showGame() {
+        val game = selectedGame()
+        gameState.text = when (game?.published) {
+            null -> ""
+            true -> getString(R.string.published)
+            false -> getString(R.string.draft)
+        }
+        cover.setImageDrawable(null)
+        coverFrame.visibility = View.GONE
+        if (game == null || game.cover.isEmpty()) return
+        background({ downloadImage(game.cover) }, { image ->
+            if (image != null && selectedGame()?.id == game.id) {
+                cover.setImageBitmap(image)
+                coverFrame.visibility = View.VISIBLE
+            }
+        }, { /* sin portada */ })
+    }
+
+    private fun downloadImage(url: String): Bitmap? {
+        val connection = URL(url).openConnection()
+        connection.connectTimeout = 15_000
+        connection.readTimeout = 15_000
+        return connection.getInputStream().use(BitmapFactory::decodeStream)
     }
 
     private fun loadChannels() {
@@ -203,7 +258,23 @@ class MainActivity : Activity() {
     private fun showAccount(connected: Boolean) {
         login.visibility = if (connected) View.GONE else View.VISIBLE
         form.visibility = if (connected) View.VISIBLE else View.GONE
+        refresh.visibility = form.visibility
+        logout.visibility = form.visibility
+        upload.visibility = form.visibility
+        if (!connected) account.setText(R.string.by_xamsav)
         connect.isEnabled = true
+        updateFooter()
+    }
+
+    private fun showStatus(text: String) {
+        status.text = text
+        status.visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
+        updateFooter()
+    }
+
+    private fun updateFooter() {
+        val empty = status.visibility == View.GONE && form.visibility == View.GONE
+        footer.visibility = if (empty) View.GONE else View.VISIBLE
     }
 
     private fun selectedGame(): Game? = games.getOrNull(gameList.selectedItemPosition)
@@ -262,7 +333,7 @@ class MainActivity : Activity() {
                 if (name.endsWith(".apk") || name.endsWith(".aab")) channelField.setText("android")
                 if (name.endsWith(".exe")) channelField.setText("windows")
             }
-        }, { status.text = describe(it) })
+        }, { showStatus(describe(it)) })
     }
 
     // --- Subida
@@ -291,23 +362,22 @@ class MainActivity : Activity() {
 
     private fun showState(state: UploadState) {
         val running = state as? UploadState.Running
-        val changed = running == null != upload.isEnabled
-        upload.isEnabled = running == null
+        val connected = form.visibility == View.VISIBLE
+        upload.visibility = if (connected && running == null) View.VISIBLE else View.GONE
         cancel.visibility = if (running != null) View.VISIBLE else View.GONE
         bar.visibility = cancel.visibility
         when (state) {
-            UploadState.Idle -> status.text = ""
+            UploadState.Idle -> showStatus("")
             is UploadState.Running -> {
                 bar.isIndeterminate = state.progress == null
                 bar.progress = ((state.progress ?: 0.0) * 100).toInt()
-                status.text = if (state.progress == null) state.text else "${state.text} ${bar.progress} %"
+                showStatus(if (state.progress == null) state.text else "${state.text} ${bar.progress} %")
             }
             is UploadState.Finished -> {
                 val web = state.success && Regex("html|web").containsMatchIn(state.channel)
-                status.text = if (web) state.text + "\n\n" + getString(R.string.web_hint) else state.text
+                showStatus(if (web) state.text + "\n\n" + getString(R.string.web_hint) else state.text)
             }
         }
-        if (changed) scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
     }
 
     // --- Utilidades

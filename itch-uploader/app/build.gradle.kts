@@ -16,9 +16,11 @@ android {
         applicationId = "es.xamsav.itchuploader"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         buildConfigField("String", "ITCH_SERVER", "\"$itchServer\"")
+        // solo el servidor de pruebas usa http
+        manifestPlaceholders["cleartext"] = itchServer.startsWith("http:").toString()
     }
 
     // Sin estas variables, la release se firma con la clave de depuración local.

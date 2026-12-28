@@ -123,8 +123,12 @@ func listGames(ctx context.Context, client *itchio.Client) (object, error) {
 	}
 	games := []object{}
 	for _, g := range list.Games {
+		cover := g.StillCoverURL // la portada normal puede ser un GIF
+		if cover == "" {
+			cover = g.CoverURL
+		}
 		games = append(games, object{
-			"id": g.ID, "title": g.Title, "url": g.URL, "published": g.PublishedAt != nil,
+			"id": g.ID, "title": g.Title, "url": g.URL, "published": g.PublishedAt != nil, "cover": cover,
 		})
 	}
 	return object{"username": profile.User.Username, "games": games}, nil

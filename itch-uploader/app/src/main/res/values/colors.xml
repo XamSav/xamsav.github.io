@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="accent">#D93F3F</color>
+    <color name="accent">#FA5C5C</color>
+    <color name="accent_dark">#D94545</color>
+    <color name="accent_text">#CF3535</color>
+    <color name="header">#222222</color>
+    <color name="header_muted">#BBBBBB</color>
+    <color name="page">#F1F1F1</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_border">#DADADA</color>
+    <color name="field">#FFFFFF</color>
+    <color name="text">#222222</color>
+    <color name="text_muted">#606060</color>
+    <color name="disabled">#8A8A8A</color>
 </resources>

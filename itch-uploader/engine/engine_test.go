@@ -70,7 +70,7 @@ func newFakeItch(t *testing.T) *fakeItch {
 		reply(w, map[string]any{"user": map[string]any{"id": 1, "username": "tester"}})
 	})
 	api("GET /profile/games", func(w http.ResponseWriter, _ *http.Request) {
-		reply(w, map[string]any{"games": []any{map[string]any{"id": 7, "title": "Mi juego", "url": "https://tester.itch.io/mi-juego"}}})
+		reply(w, map[string]any{"games": []any{map[string]any{"id": 7, "title": "Mi juego", "url": "https://tester.itch.io/mi-juego", "cover_url": f.URL + "/cover.png", "published_at": "2026-01-02T03:04:05Z"}}})
 	})
 	api("GET /wharf/channels", func(w http.ResponseWriter, _ *http.Request) {
 		reply(w, map[string]any{"channels": map[string]any{
@@ -148,6 +148,9 @@ func newFakeItch(t *testing.T) *fakeItch {
 		if strings.HasSuffix(r.Header.Get("Content-Range"), "/*") {
 			w.WriteHeader(http.StatusPermanentRedirect)
 		}
+	})
+	mux.HandleFunc("GET /cover.png", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "../../docs/img/og-image.png")
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		t.Logf("ruta no esperada: %s %s", r.Method, r.URL.Path)
@@ -260,7 +263,7 @@ func same(t *testing.T, dir string, files map[string][]byte) {
 func TestGamesAndChannels(t *testing.T) {
 	f := newFakeItch(t)
 	_, lines := call(t, request{Cmd: "games", Key: testKey, Server: f.URL})
-	if s := fmt.Sprint(lines); !strings.Contains(s, "tester") || !strings.Contains(s, "https://tester.itch.io/mi-juego") {
+	if s := fmt.Sprint(lines); !strings.Contains(s, "tester") || !strings.Contains(s, "https://tester.itch.io/mi-juego") || !strings.Contains(s, "/cover.png") {
 		t.Fatal(s)
 	}
 	_, lines = call(t, request{Cmd: "channels", Key: testKey, Server: f.URL, Target: "tester/mi-juego"})

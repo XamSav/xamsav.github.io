@@ -48,4 +48,9 @@
     <string name="notification_uploading">Subiendo a itch.io</string>
     <string name="notification_done">Subida terminada</string>
     <string name="notification_failed">La subida ha fallado</string>
+    <string name="logo">XamSav</string>
+    <string name="by_xamsav">por XamSav</string>
+    <string name="login_title">Conecta tu cuenta</string>
+    <string name="published">Publicado</string>
+    <string name="draft">Borrador o no público</string>
 </resources>

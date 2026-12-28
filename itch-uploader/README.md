@@ -21,6 +21,7 @@ En un juego web, tras la primera subida hay que marcar en la página del proyect
 ## Cómo está hecha
 
 - `app/`: la app, en Kotlin y sin dependencias externas.
+- El logo de XamSav sale de `docs/favicon.svg`. La tipografía es Lato (licencia OFL, en `app/src/main/assets/lato-licencia.txt`).
 - `engine/`: el motor de subida, en Go. Adapta `butler push` sobre las librerías oficiales de itch.io (licencia MIT, en `engine/LICENSE-butler`). Se empaqueta como `libengine.so` y la app lo ejecuta como un proceso aparte.
 
 ## Compilar

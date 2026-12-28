@@ -1,127 +1,204 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:background="@color/header"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <ScrollView
-        android:id="@+id/scroll"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+    <LinearLayout
+        style="@style/Block"
+        android:gravity="center_vertical"
+        android:minHeight="68dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="38dp"
+            android:contentDescription="@string/logo"
+            android:src="@drawable/logo_xamsav" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
-
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/Block"
                 android:accessibilityHeading="true"
                 android:text="@string/app_name"
-                android:textAppearance="@android:style/TextAppearance.Material.Headline" />
+                android:textColor="#FFFFFF"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/account"
+                style="@style/Block"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/by_xamsav"
+                android:textColor="@color/header_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/login"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
+        <ImageButton android:id="@+id/refresh" style="@style/HeaderIcon" android:contentDescription="@string/refresh" android:src="@drawable/ic_refresh" />
+        <ImageButton android:id="@+id/logout" style="@style/HeaderIcon" android:contentDescription="@string/logout" android:src="@drawable/ic_logout" />
+    </LinearLayout>
 
-                <TextView style="@style/Help" android:layout_marginTop="16dp" android:text="@string/login_intro" />
-                <Button android:id="@+id/get_key" style="@style/Secondary" android:text="@string/get_key" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/accent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/page"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="12dp">
+
+        <FrameLayout style="@style/Block">
+
+            <LinearLayout android:id="@+id/login" style="@style/Card" android:visibility="gone">
+                <TextView style="@style/Label" android:text="@string/login_title" />
+                <TextView style="@style/Help" android:text="@string/login_intro" />
+                <Button android:id="@+id/get_key" style="@style/Outline" android:layout_marginVertical="16dp" android:text="@string/get_key" />
                 <EditText
                     android:id="@+id/key"
                     style="@style/Field"
                     android:hint="@string/key_hint"
                     android:importantForAutofill="no"
                     android:inputType="textPassword" />
-                <Button android:id="@+id/connect" style="@style/Primary" android:text="@string/connect" />
+                <Button android:id="@+id/connect" style="@style/Primary" android:layout_marginTop="12dp" android:text="@string/connect" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/form"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/Block"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <TextView android:id="@+id/account" style="@style/Help" android:layout_marginTop="8dp" />
-                <LinearLayout style="@style/Row">
-                    <Button android:id="@+id/refresh" style="@style/Secondary" android:text="@string/refresh" />
-                    <Button android:id="@+id/logout" style="@style/Secondary" android:text="@string/logout" />
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/Label" android:text="@string/game" />
+                    <FrameLayout
+                        android:id="@+id/cover_frame"
+                        style="@style/Block"
+                        android:layout_marginBottom="10dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:id="@+id/cover"
+                            android:layout_width="match_parent"
+                            android:layout_height="170dp"
+                            android:background="@drawable/cover"
+                            android:clipToOutline="true"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop" />
+                    </FrameLayout>
+                    <Spinner
+                        android:id="@+id/games"
+                        style="@style/Block"
+                        android:contentDescription="@string/game"
+                        android:minHeight="48dp" />
+                    <TextView android:id="@+id/game_state" style="@style/Help" android:layout_marginStart="12dp" />
+                    <LinearLayout style="@style/Block" android:layout_marginTop="12dp" android:orientation="horizontal">
+                        <Button android:id="@+id/edit_game" style="@style/Outline" android:layout_width="0dp" android:layout_weight="1" android:text="@string/edit_game" />
+                        <Button android:id="@+id/new_game" style="@style/Outline" android:layout_width="0dp" android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/new_game" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <TextView style="@style/Label" android:text="@string/game" />
-                <Spinner
-                    android:id="@+id/games"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/game"
-                    android:minHeight="48dp" />
-                <LinearLayout style="@style/Row">
-                    <Button android:id="@+id/edit_game" style="@style/Secondary" android:text="@string/edit_game" />
-                    <Button android:id="@+id/new_game" style="@style/Secondary" android:text="@string/new_game" />
-                </LinearLayout>
-
-                <TextView style="@style/Label" android:text="@string/files" />
-                <TextView android:id="@+id/files" style="@style/Help" android:text="@string/no_files" />
-                <Button android:id="@+id/pick" style="@style/Secondary" android:text="@string/pick" />
-
-                <TextView style="@style/Label" android:labelFor="@id/channel" android:text="@string/channel" />
-                <EditText
-                    android:id="@+id/channel"
-                    style="@style/Field"
-                    android:hint="@string/channel_hint"
-                    android:importantForAutofill="no"
-                    android:inputType="textNoSuggestions" />
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:scrollbars="none">
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/Label" android:text="@string/files" />
                     <LinearLayout
-                        android:id="@+id/presets"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal" />
-                </HorizontalScrollView>
-                <TextView style="@style/Help" android:text="@string/channel_help" />
-                <TextView android:id="@+id/existing" style="@style/Help" android:visibility="gone" />
+                        android:id="@+id/pick"
+                        style="@style/Block"
+                        android:background="@drawable/dropzone"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minHeight="116dp"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_upload"
+                            android:tint="@color/accent" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginVertical="4dp"
+                            android:text="@string/pick"
+                            android:textColor="@color/accent_text"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                        <TextView android:id="@+id/files" style="@style/Help" android:gravity="center" android:text="@string/no_files" />
+                    </LinearLayout>
+                </LinearLayout>
 
-                <EditText
-                    android:id="@+id/version"
-                    style="@style/Field"
-                    android:layout_marginTop="12dp"
-                    android:hint="@string/version_hint"
-                    android:importantForAutofill="no"
-                    android:inputType="textNoSuggestions" />
-                <CheckBox
-                    android:id="@+id/hidden"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:text="@string/hidden" />
-
-                <Button android:id="@+id/upload" style="@style/Primary" android:text="@string/upload" />
-                <ProgressBar
-                    android:id="@+id/progress"
-                    style="@android:style/Widget.Material.ProgressBar.Horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:max="100"
-                    android:visibility="gone" />
-                <Button android:id="@+id/cancel" style="@style/Secondary" android:text="@string/cancel" android:visibility="gone" />
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/Label" android:labelFor="@+id/channel" android:text="@string/channel" />
+                    <HorizontalScrollView style="@style/Block" android:layout_marginBottom="12dp" android:scrollbars="none">
+                        <LinearLayout
+                            android:id="@+id/presets"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+                    <EditText
+                        android:id="@id/channel"
+                        style="@style/Field"
+                        android:hint="@string/channel_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions" />
+                    <TextView style="@style/Help" android:layout_marginTop="8dp" android:text="@string/channel_help" />
+                    <TextView android:id="@+id/existing" style="@style/Help" android:visibility="gone" />
+                    <EditText
+                        android:id="@+id/version"
+                        style="@style/Field"
+                        android:layout_marginTop="16dp"
+                        android:hint="@string/version_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions" />
+                    <CheckBox
+                        android:id="@+id/hidden"
+                        style="@style/HiddenCheck"
+                        android:text="@string/hidden" />
+                </LinearLayout>
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/status"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:accessibilityLiveRegion="polite"
-                android:textAppearance="@android:style/TextAppearance.Material.Body2" />
-        </LinearLayout>
+        </FrameLayout>
     </ScrollView>
-</FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/footer"
+        style="@style/Block"
+        android:background="@color/card"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="12dp">
+        <TextView
+            android:id="@+id/status"
+            style="@style/Block"
+            android:accessibilityLiveRegion="polite"
+            android:paddingBottom="10dp"
+            android:textColor="@color/text"
+            android:textSize="15sp"
+            android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/progress"
+            style="@android:style/Widget.Material.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginBottom="12dp"
+            android:indeterminateTint="@color/accent"
+            android:max="100"
+            android:progressDrawable="@drawable/progress"
+            android:visibility="gone" />
+        <Button android:id="@+id/upload" style="@style/Primary" android:text="@string/upload" />
+        <Button android:id="@+id/cancel" style="@style/Outline" android:layout_width="match_parent" android:text="@string/cancel" android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>
