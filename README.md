@@ -15,6 +15,8 @@ La web es HTML/CSS/JS estático servido por GitHub Pages desde la carpeta `docs/
 | `docs/styles.css` | Estilos |
 | `docs/main.js` | Menú móvil, animaciones y consentimiento de cookies (Google Analytics 4 `G-514WEWFRSR` solo se carga tras aceptar) y evento `generate_lead` al pulsar el correo |
 
+La carpeta `itch-uploader/` es un proyecto aparte, que no se publica en la web: una app Android para subir juegos a itch.io desde el móvil. Tiene su propio [README](itch-uploader/README.md).
+
 ## Vista previa local
 
 ```bash
