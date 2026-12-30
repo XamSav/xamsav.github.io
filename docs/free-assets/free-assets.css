@@ -1,0 +1,15 @@
+/* Free assets page: extends ../styles.css and ../joinery/joinery.css */
+.fa-hero { padding-bottom: 32px; }
+.fa-hero h1 { max-width: 14ch; margin-bottom: .3em; }
+.fa-packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 56px; }
+.fa-packs .j-card { display: flex; flex-direction: column; }
+.fa-packs h2 { margin: 20px 0 .15em; }
+.fa-packs ul { margin-bottom: 24px; }
+.fa-packs .btn { margin-top: auto; text-align: center; justify-content: center; }
+.fa-clip { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
+.fa-count { font-weight: 600; margin: 0 0 12px; }
+section.j p { max-width: 680px; }
+section.j h3 { margin: 24px 0 .3em; }
+section.j p a { color: var(--accent); }
+@media (max-width: 720px) { .fa-packs { grid-template-columns: minmax(0, 1fr); } }
+.j-actions + p { margin-top: 24px; }

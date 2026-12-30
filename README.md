@@ -9,6 +9,7 @@ La web es HTML/CSS/JS estático servido por GitHub Pages desde la carpeta `docs/
 | Archivo | Contenido |
 |---|---|
 | `docs/index.html` | Página principal: juegos propios, servicios, sobre mí, FAQ y contacto |
+| `docs/free-assets/` | Página en inglés de los assets gratis (los dos maniquís CC0) |
 | `docs/aviso-legal.html` | Aviso legal (LSSI-CE) |
 | `docs/privacidad.html` | Política de privacidad y cookies |
 | `docs/404.html` | Página de error |
