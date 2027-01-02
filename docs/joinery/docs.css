@@ -124,7 +124,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        max-height: none;
+        max-height: calc(100vh - var(--nav-h) - 44px);
         z-index: 39;
         padding: 0 16px 24px;
         background: var(--bg);
