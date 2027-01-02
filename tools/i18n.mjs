@@ -390,8 +390,12 @@ function build(table, lang, outPath) {
   console.log("reemplazos no encontrados:", missing.length, missing.slice(0, 6));
   console.log("originales que siguen ahí:", leftovers.length, leftovers.map((s) => s.slice(0, 50)));
   console.log("selector de idioma:", (out.match(/class="lang"/g) || []).length, "| hreflang:", (out.match(/rel="alternate"/g) || []).length);
+  let jsonOk = true;
   try { JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); console.log("JSON-LD OK"); }
-  catch (e) { console.log("JSON-LD ROTO:", e.message); }
+  catch (e) { jsonOk = false; console.log("JSON-LD ROTO:", e.message); }
+
+  // Falla para que CI lo pare: una entrada que ya no casa es un texto sin traducir.
+  if (missing.length || leftovers.length || !jsonOk) process.exitCode = 1;
 }
 
 
@@ -418,7 +422,6 @@ const DEN = [
   ['<p class="eyebrow">Gameplay Programming · Vic, Barcelona</p>', '<p class="eyebrow">Gameplay programming · Vic, Barcelona</p>'],
   ["<h1>Programo gameplay en Unity. Y lo <em>termino</em>.</h1>", "<h1>I code gameplay in Unity. And I <em>finish</em> it.</h1>"],
   ['<p>Lo que hago para mis juegos y también te puede servir a ti, publicado en itch.io. <a href="free-assets/" hreflang="en" style="color:var(--accent)">Ver los maniquís en movimiento (en inglés)</a>.</p>', '<p>What I build for my own games and you can use too, published on itch.io. <a href="free-assets/" style="color:var(--accent)">See the mannequins in motion</a>.</p>'],
-  ['<p class="project-meta">Asset pack · FBX · CC0 · Hecho con ayuda de IA</p>', '<p class="project-meta">Asset pack · FBX · CC0 · Made with AI assistance</p>'],
   ['<p class="project-meta">De pago · Próximamente en la Unity Asset Store</p>', '<p class="project-meta">Paid · Coming soon to the Unity Asset Store</p>'],
   ["<h3>Joinery: construcción modular para Unity 6</h3>", "<h3>Joinery: modular building for Unity 6</h3>"],
   ["Tus jugadores encajan paredes, suelos y techos, y si una pieza no cabe,\n                                la vista previa se pone roja y explica por qué.", "Your players snap walls, floors and ceilings together, and when a piece does not\n                                fit, the preview turns red and explains why."],
@@ -441,7 +444,6 @@ const DCA = [
   ['<p class="eyebrow">Gameplay Programming · Vic, Barcelona</p>', '<p class="eyebrow">Gameplay Programming · Vic, Barcelona</p>'],
   ["<h1>Programo gameplay en Unity. Y lo <em>termino</em>.</h1>", "<h1>Programo gameplay amb Unity. I ho <em>acabo</em>.</h1>"],
   ['<p>Lo que hago para mis juegos y también te puede servir a ti, publicado en itch.io. <a href="free-assets/" hreflang="en" style="color:var(--accent)">Ver los maniquís en movimiento (en inglés)</a>.</p>', '<p>El que faig per als meus jocs i també et pot servir a tu, publicat a itch.io. <a href="free-assets/" hreflang="en" style="color:var(--accent)">Veure els maniquins en moviment (en anglès)</a>.</p>'],
-  ['<p class="project-meta">Asset pack · FBX · CC0 · Hecho con ayuda de IA</p>', '<p class="project-meta">Asset pack · FBX · CC0 · Fet amb ajuda d\'IA</p>'],
   ['<p class="project-meta">De pago · Próximamente en la Unity Asset Store</p>', '<p class="project-meta">De pagament · Properament a la Unity Asset Store</p>'],
   ["<h3>Joinery: construcción modular para Unity 6</h3>", "<h3>Joinery: construcció modular per a Unity 6</h3>"],
   ["Tus jugadores encajan paredes, suelos y techos, y si una pieza no cabe,\n                                la vista previa se pone roja y explica por qué.", "Els teus jugadors encaixen parets, terres i sostres, i si una peça no hi cap,\n                                la vista prèvia es posa vermella i explica per què."],

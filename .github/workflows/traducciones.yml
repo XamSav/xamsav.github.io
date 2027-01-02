@@ -1,0 +1,41 @@
+name: Traducciones al día
+
+# /en/ y /ca/ se generan desde docs/index.html con tools/i18n.mjs.
+# Este control falla si alguien edita la portada y no las regenera.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/index.html'
+      - 'docs/en/**'
+      - 'docs/ca/**'
+      - 'tools/i18n.mjs'
+  pull_request:
+    paths:
+      - 'docs/index.html'
+      - 'docs/en/**'
+      - 'docs/ca/**'
+      - 'tools/i18n.mjs'
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Falla solo si alguna entrada de traducción ya no casa con el castellano.
+      - name: Regenerar las traducciones
+        run: node tools/i18n.mjs
+
+      - name: Comprobar que /en/ y /ca/ están al día
+        run: |
+          if ! git diff --exit-code --stat -- docs/en docs/ca; then
+            echo "::error::Las versiones en inglés y catalán no coinciden con docs/index.html. Ejecuta 'node tools/i18n.mjs' y añade el resultado al commit."
+            exit 1
+          fi
