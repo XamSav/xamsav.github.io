@@ -31,7 +31,9 @@ main { padding-top: calc(var(--nav-h) + 24px); }
 .j-card ul { padding-left: 1.1em; margin: 0; color: var(--muted); }
 .j-card figure { margin: 0 0 12px; }
 section.j { padding-bottom: 32px; }
-@media (max-width: 520px) { .sub-links { gap: 14px; } .sub-links .btn { display: none; } }
+@media (max-width: 520px) { .sub-links { gap: 12px; } .sub-links .btn { padding: 7px 12px; font-size: 0.8rem; white-space: nowrap; } }
+/* Sin sitio para la palabra "XamSav" y el botón a la vez: queda el símbolo */
+@media (max-width: 420px) { .brand { font-size: 0; } }
 .doc a:hover { color: var(--accent-strong); }
 .j-note a, section.j p a { color: var(--accent); }
 .j-actions + p { margin-top: 24px; }
