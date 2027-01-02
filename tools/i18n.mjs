@@ -192,6 +192,7 @@ const EN = [
   ['aria-label="XamSav en itch.io"', 'aria-label="XamSav on itch.io"'],
   ['aria-label="XamSav en X"', 'aria-label="XamSav on X"'],
   ['aria-label="XamSav en Instagram"', 'aria-label="XamSav on Instagram"'],
+  ['aria-label="XamSav en TikTok"', 'aria-label="XamSav on TikTok"'],
   ['aria-label="XamSav en GitHub"', 'aria-label="XamSav on GitHub"'],
 
   // --- footer y cookies ---
@@ -350,6 +351,7 @@ const CA = [
   ['aria-label="XamSav en itch.io"', 'aria-label="XamSav a itch.io"'],
   ['aria-label="XamSav en X"', 'aria-label="XamSav a X"'],
   ['aria-label="XamSav en Instagram"', 'aria-label="XamSav a Instagram"'],
+  ['aria-label="XamSav en TikTok"', 'aria-label="XamSav a TikTok"'],
   ['aria-label="XamSav en GitHub"', 'aria-label="XamSav a GitHub"'],
 
   // --- footer y cookies ---
