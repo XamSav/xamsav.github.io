@@ -33,3 +33,6 @@ main { padding-top: calc(var(--nav-h) + 24px); }
 section.j { padding-bottom: 32px; }
 @media (max-width: 520px) { .sub-links { gap: 14px; } .sub-links .btn { display: none; } }
 .doc a:hover { color: var(--accent-strong); }
+.j-note a, section.j p a { color: var(--accent); }
+.j-actions + p { margin-top: 24px; }
+.j-hero .j-note { margin-top: 16px; }

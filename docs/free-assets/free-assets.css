@@ -13,3 +13,4 @@ section.j h3 { margin: 24px 0 .3em; }
 section.j p a { color: var(--accent); }
 @media (max-width: 720px) { .fa-packs { grid-template-columns: minmax(0, 1fr); } }
 .j-actions + p { margin-top: 24px; }
+.fa-follow { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
