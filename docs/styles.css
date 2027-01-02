@@ -1026,3 +1026,20 @@ p {
         transform: none;
     }
 }
+
+/* ---------- Selector de idioma ---------- */
+
+.lang {
+    display: flex;
+    gap: 12px;
+}
+
+.lang a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+}
+
+.lang a[aria-current] {
+    color: var(--accent);
+}

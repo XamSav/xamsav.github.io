@@ -1,8 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
    <url>
       <loc>https://xamsav.es/</loc>
-      <lastmod>2026-12-30</lastmod>
+      <lastmod>2027-01-02</lastmod>
+      <xhtml:link rel="alternate" hreflang="es" href="https://xamsav.es/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://xamsav.es/en/" />
+      <xhtml:link rel="alternate" hreflang="ca" href="https://xamsav.es/ca/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://xamsav.es/" />
+   </url>
+   <url>
+      <loc>https://xamsav.es/en/</loc>
+      <lastmod>2027-01-02</lastmod>
+      <xhtml:link rel="alternate" hreflang="es" href="https://xamsav.es/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://xamsav.es/en/" />
+      <xhtml:link rel="alternate" hreflang="ca" href="https://xamsav.es/ca/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://xamsav.es/" />
+   </url>
+   <url>
+      <loc>https://xamsav.es/ca/</loc>
+      <lastmod>2027-01-02</lastmod>
+      <xhtml:link rel="alternate" hreflang="es" href="https://xamsav.es/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://xamsav.es/en/" />
+      <xhtml:link rel="alternate" hreflang="ca" href="https://xamsav.es/ca/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://xamsav.es/" />
    </url>
    <url>
       <loc>https://xamsav.es/joinery/</loc>
